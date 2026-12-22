@@ -1,10 +1,16 @@
 # Einrichtung: Supabase + Vercel
 
 ## 1. Supabase
-1. Öffne dein Supabase-Projekt oder erstelle ein neues.
+1. Öffne dein Supabase-Projekt.
 2. Gehe zu **SQL Editor → New query**.
 3. Kopiere den vollständigen Inhalt von `supabase/schema.sql` hinein und führe ihn aus.
-4. Unter **Project Settings → API** kopierst du Project URL und den anon/public (publishable) Key.
+4. Öffne **Authentication → Providers → Email** und deaktiviere **Confirm email**. Die Website verwendet Benutzername und Passwort ohne echte E-Mail-Adresse; Supabase erhält intern eine technische Platzhalter-Adresse.
+5. Unter **Project Settings → API** kopierst du Project URL und den anon/public (publishable) Key.
+
+### Anmeldung auf der Website
+- Neue Konten werden mit Benutzername (3–24 Zeichen: a–z, 0–9, Punkt, Unterstrich oder Bindestrich) und Passwort (mindestens 8 Zeichen) erstellt.
+- Zum Anmelden werden nur Benutzername und Passwort benötigt.
+- Es wird keine echte E-Mail-Adresse abgefragt oder zur Anmeldung verwendet.
 
 ## 2. Lokal testen
 1. `cp .env.example .env.local`
