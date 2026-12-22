@@ -40,10 +40,10 @@ as $$
  case when p.show_phone then d.phone else null end,
  p.created_at
  from public.profiles p left join public.profile_private d on d.user_id=p.id
- where auth.uid() is not null
+ where true
  order by p.created_at desc;
 $$;
 revoke all on function public.list_public_profiles() from public;
-grant execute on function public.list_public_profiles() to authenticated;
+grant execute on function public.list_public_profiles() to anon, authenticated;
 grant select,insert,update,delete on public.profiles to authenticated;
 grant select,insert,update,delete on public.profile_private to authenticated;
