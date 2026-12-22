@@ -36,8 +36,8 @@ returns table(id uuid, first_name text, last_name text, nickname text, bio text,
 language sql stable security definer set search_path=public
 as $$
  select p.id,p.first_name,p.last_name,p.nickname,p.bio,p.community,p.show_address,p.show_phone,
- case when p.show_address then d.address else null end,
- case when p.show_phone then d.phone else null end,
+ case when p.show_address or p.id=auth.uid() then d.address else null end,
+ case when p.show_phone or p.id=auth.uid() then d.phone else null end,
  p.created_at
  from public.profiles p left join public.profile_private d on d.user_id=p.id
  where true
